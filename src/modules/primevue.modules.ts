@@ -1,16 +1,14 @@
 import type { App } from 'vue'
 import PrimeVue from 'primevue/config'
-import Aura from '@primeuix/themes/aura'
 import Button from 'primevue/button'
-import Card from 'primevue/card'
-
-export const setPrimeVue = (app:App) => {
-	app.use(PrimeVue, {
-		theme: {
-			preset: Aura
-		}
-	})
-
-	app.component('Button', Button)
-	app.component('Card', Card)
+import { Card } from 'primevue'
+import Aura from '@primeuix/themes/aura'
+export function setPrimeVue(app: App): void {
+  app.use(PrimeVue, {
+    theme: {
+      preset: Aura,
+    },
+  })
+  app.component('Button', Button)
+  app.component('Card', Card)
 }
