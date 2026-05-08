@@ -27,6 +27,10 @@ export default defineComponent({
           label: 'Produtos',
           command: () => this.$router.push('/products'),
         },
+        {
+          label: 'Admin',
+          command: () => this.$router.push('/admin'),
+        },
       ],
     }
   },

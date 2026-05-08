@@ -12,7 +12,7 @@
     </template>
     <template #footer>
       <div class="flex flex-row-reverse">
-        <Button @click="addItem(product!)">Adicionar</Button>
+        <Button @click.stop="addItem(product!)">Adicionar</Button>
       </div>
     </template>
   </Card>
