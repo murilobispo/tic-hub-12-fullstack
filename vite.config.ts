@@ -4,6 +4,9 @@ import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import tailwindcss from '@tailwindcss/vite'
+import { loadEnv } from 'vite'
+const env = loadEnv(process.env.NODE_ENV as string, process.cwd(), 'VITE_')
+
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [vue(), vueDevTools(), tailwindcss()],
@@ -15,4 +18,13 @@ export default defineConfig({
   test: {
     globals: true, // Habilta o uso global de 'describe', 'test', 'expect', etc.
   },
+  server: {
+    proxy:{
+      '^/api' :{
+        target: env.VITE_API_URI,
+        changeOrigin: true,
+        rewrite: (path) => path.replace(/^\/api/, ''),
+      }
+    }
+  }
 })

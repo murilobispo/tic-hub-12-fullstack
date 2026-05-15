@@ -5,12 +5,16 @@ import ProductsAdmin from '@/views/admin/ProductsAdmin.vue'
 import Home from '@/views/Home.vue'
 import ProductDetail from '@/views/ProductDetail.vue'
 import Products from '@/views/Products.vue'
-import path from 'path'
+import Register from '@/views/Register.vue'
 import { createRouter, createWebHistory } from 'vue-router'
 
 const router = createRouter({
   history: createWebHistory(),
   routes: [
+    {
+      path: '/register',
+      component: Register
+    },
     {
       path: '/',
       component: CustomerLayout,

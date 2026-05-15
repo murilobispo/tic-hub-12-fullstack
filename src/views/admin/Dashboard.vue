@@ -6,7 +6,7 @@
         <span class='text-xl font-bold'>Produtos</span>
       </template>
 
-      <Column field='title' header='Nome'></Column>
+      <Column field='name' header='Nome'></Column>
       <Column field='description' header='Descrição'></Column>
       <Column field='price' header='Preço'></Column>
 
@@ -18,24 +18,14 @@
   </div>
 </template>
 
-<script lang='ts'>
-import { defineComponent } from 'vue'
+<script setup lang='ts'>
 import { Product } from '@/model/product.model'
 import DataTable from 'primevue/datatable'
 import Column from 'primevue/column'
 
-export default defineComponent({
-  components: {
-    DataTable,
-    Column
-  },
-  data() {
-    return {
-      products: [
-        new Product('1', 'Guitarra', '22 trastes', 200, 0.05),
-        new Product('2', 'Guitarra2', '22 trastes', 200, 0.05),
-      ]
-    }
-  }
-})
+const products = [
+  new Product('1', 'Guitarra', '22 trastes', 200, 0.05),
+  new Product('2', 'Guitarra2', '22 trastes', 200, 0.05),
+]
+
 </script>

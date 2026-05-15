@@ -1,40 +1,28 @@
 <template>
   <div class='flex min-h-screen'>
-    
     <div class='w-64 border-r min-h-screen'>
-      <Menu :model='items'/>
+      <Menu :model="items"/>
     </div>
-
     <div class='flex-1'>
       <RouterView />
     </div>
-
   </div>
 </template>
 
-<script lang="ts">
-import { defineComponent } from 'vue'
+<script setup lang="ts">
 import Menu from 'primevue/menu'
+import { useRouter } from 'vue-router'
+import type { MenuItem } from 'primevue/menuitem'
 
-export default defineComponent({
-  components: {
-    Menu
+const router = useRouter()
+const items: MenuItem[] = [
+  {
+    label: 'Dashboard',
+    command: () => router.push('/admin/dashboard'),
   },
-  data() {
-    return {
-      items: [
-        {
-          label: 'Dashboard',
-          icon: 'pi pi-home',
-          command: () => this.$router.push('/admin/dashboard'),
-        },
-        {
-          label: 'Produtos',
-          icon: 'pi pi-shopping-bag',
-          command: () => this.$router.push('/admin/products'),
-        }
-      ]
-    }
+  {
+    label: 'Produtos',
+    command: () => router.push('/admin/products'),
   }
-})
+]
 </script>

@@ -4,7 +4,7 @@
       <img :src="'https://picsum.photos/200'" class="w-full object-cover cursor-pointer" />
     </template>
     <template #title>
-      <h1>{{ product?.title }}</h1> </template
+      <h1>{{ product?.name }}</h1> </template
     >;
     <template #content>
       <p>{{ product?.description }}</p>
@@ -12,25 +12,23 @@
     </template>
     <template #footer>
       <div class="flex flex-row-reverse">
-        <Button @click="addItem(product!)">Adicionar</Button>
+        <Button @click.stop="addItem(product!)">Adicionar</Button>
       </div>
     </template>
   </Card>
 </template>
-<script lang="ts">
+<script setup lang="ts">
 import { Product } from '@/model/product.model'
-import { defineComponent, type PropType } from 'vue'
-export default defineComponent({
-  props: {
-    product: {
-      type: Object as PropType<Product>,
-    },
-  },
-  emits: ['onClick'],
-  methods: {
-    addItem(product: Product) {
-      this.$emit('onClick', product)
-    },
-  },
-})
+
+const props = defineProps<{
+  product?: Product
+}>()
+
+const emit = defineEmits<{
+  (e: 'add-to-cart', product: Product): void
+}>()
+
+function addItem(product: Product) {
+  emit('add-to-cart', product)
+}
 </script>
